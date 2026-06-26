@@ -11,4 +11,13 @@ public class PlayerController : MonoBehaviour
     public PlayerMovement movement;
     public CameraControls camera;
     public PlayerInput input;
+    private void Start()
+    {
+        NetManager.instance.SpawnPlayer(this);
+    }
+    private void Update()
+    {
+        MyNetPlayer.transform.position = transform.position;
+        MyNetPlayer.transform.rotation = transform.rotation;
+    }
 }
