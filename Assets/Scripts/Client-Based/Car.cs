@@ -106,7 +106,7 @@ public class Car : MonoBehaviourPunCallbacks, IPunObservable
         }
 
         if (grounded) {
-            rb.drag = dragOnGround;
+            rb.linearDamping = dragOnGround;
             if (Mathf.Abs(speedInput) > 0.25f) {
                 rb.AddForce(transform.forward * speedInput);
                 engineSound.pitch = 1.5f;
@@ -116,7 +116,7 @@ public class Car : MonoBehaviourPunCallbacks, IPunObservable
             }
         }
         else {
-            rb.drag = 0.25f;
+            rb.linearDamping = 0.25f;
             rb.AddForce(Vector3.up * -gravityForce * 75f);
         }
     }

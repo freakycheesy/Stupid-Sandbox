@@ -17,6 +17,7 @@ public class ProjectileGunScript : MonoBehaviour
     public float damage = 10f;
     public float impactForce = 20f;
     public float forwardForce = 20, verticalForce = 0;
+    public Vector3 appliedTorque = new();
     float tempDamage;
     public float fireRate = 15f;
     public int bulletsShot = 1;
@@ -26,7 +27,7 @@ public class ProjectileGunScript : MonoBehaviour
     public GameObject muzzleFlash;
     public Transform bulletSpawn;
     public PhotonView view;
-    public PhotonView projectileObject;
+    public string projectileObject;
     public Transform target;
     public Transform myWeaponHolder;
     float lerpWeaponHolder;
@@ -143,10 +144,11 @@ public class ProjectileGunScript : MonoBehaviour
         }
         currentAmmo--;
         for (int x = 0; x < bulletsShot; x++) {
-            GameObject projectile = PhotonNetwork.Instantiate(projectileObject.name, bulletSpawn.position, bulletSpawn.rotation);
+            GameObject projectile = PhotonNetwork.Instantiate(projectileObject, bulletSpawn.position, bulletSpawn.rotation);
             projectile.GetPhotonView().RequestOwnership();
             projectile.GetComponent<Rigidbody>().AddForce(bulletSpawn.forward * forwardForce, ForceMode.Impulse);
             projectile.GetComponent<Rigidbody>().AddForce(Vector3.up * verticalForce, ForceMode.Impulse);
+            projectile.GetComponent<Rigidbody>().AddTorque(appliedTorque);
         }
 
         view.GetComponent<Rigidbody>().AddForce(-target.forward * impactForce * 1.5f);

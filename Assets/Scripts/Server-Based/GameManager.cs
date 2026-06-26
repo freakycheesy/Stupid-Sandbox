@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviourPunCallbacks, IPunObservable
     void Start()
     {
         PhotonView photonView = GetComponent<PhotonView>();
-        if (!Exists(photonView))
+        if (!photonView)
         {
             photonView = gameObject.AddComponent<PhotonView>();
         }
@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviourPunCallbacks, IPunObservable
             maxPoint_TMP.text = maxPoints.ToString("0,000");
         }
         if (gameMode == GameMode.Sandbox) {
-            if(!Exists(previewCamera)) previewCamera.enabled = false;
+            if(previewCamera) previewCamera.enabled = false;
             musicSource.Stop();
             musicSource.enabled = false;
             isStarted = true;
@@ -186,17 +186,13 @@ public class GameManager : MonoBehaviourPunCallbacks, IPunObservable
         }
     }
 
-    public static bool Exists(Object @object)
-    {
-        return @object != null;
-    }
     private void Update() {
-        if (Exists(previewCamera))
+        if (previewCamera)
         {
             AudioListener aL = previewCamera.GetComponent<AudioListener>();
             bool spawned = NetworkManager.LocalPlayerHasSpawned();
 
-            if (Exists(aL))
+            if (aL)
             {
                 aL.enabled = !spawned;
             }
@@ -206,11 +202,11 @@ public class GameManager : MonoBehaviourPunCallbacks, IPunObservable
             // Host Migration
             if (hostPreJoinAndClientPreJoin.Length > 0)
             {
-                if (Exists(hostPreJoinAndClientPreJoin[0]))
+                if (hostPreJoinAndClientPreJoin[0])
                 {
                     hostPreJoinAndClientPreJoin[0].SetActive(false);
                 }
-                if (Exists(hostPreJoinAndClientPreJoin[1]))
+                if (hostPreJoinAndClientPreJoin[1])
                 {
                     hostPreJoinAndClientPreJoin[1].SetActive(true);
                 }

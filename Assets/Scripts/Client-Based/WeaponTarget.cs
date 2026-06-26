@@ -64,7 +64,7 @@ public class WeaponTarget : MonoBehaviourPunCallbacks, IPunObservable
         else if (health < 0) {
             health = 0;
         }
-        if (!GameManager.Exists(respawnBtn) && NetworkManager.LocalPlayerHasSpawned()) {
+        if (!respawnBtn && NetworkManager.LocalPlayerHasSpawned()) {
             try
             {
                 respawnBtn = GameObject.FindGameObjectWithTag("respawnBtn").GetComponent<Button>();
@@ -114,8 +114,8 @@ public class WeaponTarget : MonoBehaviourPunCallbacks, IPunObservable
     }
 
     private void OnCollisionEnter(Collision collision) {
-        if (!GameManager.Exists(collision.rigidbody)) return;
-        if(Mathf.Abs(collision.rigidbody.velocity.magnitude) > 5) {
+        if (!collision.rigidbody) return;
+        if(Mathf.Abs(collision.rigidbody.linearVelocity.magnitude) > 5) {
             if (collision.gameObject.GetComponent<Car>() != null || collision.gameObject.GetComponent<WeaponTarget>().isPlayer) return;
             if (collision.rigidbody.mass >= 1) {
                 TakeDamage(Mathf.Abs(collision.rigidbody.mass) / 2.5f);        

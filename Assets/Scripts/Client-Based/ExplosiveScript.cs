@@ -58,7 +58,7 @@ public class ExplodeScript : MonoBehaviourPunCallbacks
 
     private void OnCollisionEnter(Collision collision) {
         if (collision == null) return;
-        if(GetComponent<Rigidbody>().velocity.magnitude > 10) {
+        if(GetComponent<Rigidbody>().linearVelocity.magnitude > 10) {
             DetonateEvent();
         }
     }

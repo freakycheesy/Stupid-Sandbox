@@ -22,7 +22,7 @@ namespace MindlessMods {
         public void SpawnMyGameObject(GameObject myGameObject) {
             if(!PhotonNetwork.InRoom) return;
             GameObject go = PhotonNetwork.Instantiate(myGameObject.name, spawnPostion.position, Quaternion.identity).gameObject;
-            if(!GameManager.Exists(go)) return;
+            if(!go) return;
             go.transform.parent = objectsHolder;
             go.transform.localScale = objectsHolder.lossyScale;
         }

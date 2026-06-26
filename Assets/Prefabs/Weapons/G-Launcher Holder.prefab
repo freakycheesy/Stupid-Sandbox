@@ -62,6 +62,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -85,9 +87,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2638048519743392705
 GameObject:
@@ -212,6 +216,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -233,9 +239,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &7702774691527969012
 GameObject:
@@ -350,13 +358,14 @@ MonoBehaviour:
   impactForce: 30
   forwardForce: 30
   verticalForce: 10
+  appliedTorque: {x: 90, y: 90, z: 90}
   fireRate: 1
   bulletsShot: 1
   playerCamera: {fileID: 0}
   muzzleFlash: {fileID: 1743301284569550, guid: 670dd84c5be95734bae4a464065b0015, type: 3}
   bulletSpawn: {fileID: 3425722105995769495}
   view: {fileID: 0}
-  projectileObject: {fileID: 5420259167029929832, guid: 4869659844568354f9e2b27066a8e2cd, type: 3}
+  projectileObject: Network/Props/Weapons/Grenade
   target: {fileID: 0}
   myWeaponHolder: {fileID: 1883641892033710597}
   fovMultiplier: 1.5

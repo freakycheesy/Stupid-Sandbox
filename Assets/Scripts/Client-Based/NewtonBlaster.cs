@@ -138,7 +138,7 @@ public class NewtonBlaster : MonoBehaviour
     }
 
     void StopNewtonBlaster(bool addForce) {
-        if(!GameManager.Exists(grabbedRB)){
+        if(!grabbedRB){
             return;
         }
         grabbedRB.isKinematic = false;
